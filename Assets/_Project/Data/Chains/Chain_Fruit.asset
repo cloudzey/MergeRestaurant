@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78ed9531f7acfcd4f88e2988ccd7e6b8, type: 3}
+  m_Name: Chain_Fruit
+  m_EditorClassIdentifier: Assembly-CSharp::ChainData
+  chainKey: fruit
+  chainName: Meyve
+  debugColor: {r: 1, g: 0.41960785, b: 0.41960785, a: 1}
+  items:
+  - {fileID: 11400000, guid: cda8c327fd629be4da8abbbf31e0c321, type: 2}
+  - {fileID: 11400000, guid: a2d5ebe06f4535549ab109c24b4d880b, type: 2}
+  - {fileID: 11400000, guid: 407d050be9b15c445a962bc15f4aa2c1, type: 2}
+  - {fileID: 11400000, guid: bd66c1617defdc348bdba00a122f59a9, type: 2}
+  - {fileID: 11400000, guid: 75022ab507d2e8d4592c54a4490c665a, type: 2}
+  - {fileID: 11400000, guid: db6026f0bc9d7d04788c34fac9d27d09, type: 2}
+  - {fileID: 11400000, guid: 98704708cda8eeb49bf9b121ff286ce0, type: 2}
+  - {fileID: 11400000, guid: caf03b9f25c6c2e439b22fe407a51659, type: 2}
+  - {fileID: 11400000, guid: 76d4c408334245042bfb746086319924, type: 2}
+  - {fileID: 11400000, guid: 722561628d6c6244d99b37cbd5090c8c, type: 2}
+  - {fileID: 11400000, guid: b9500a9912008d34e9a39ff602451639, type: 2}
+  - {fileID: 11400000, guid: dbbc17f8b2342c34482fc864bf650374, type: 2}
+  - {fileID: 11400000, guid: bcae974905e4fd446821225820fcd15d, type: 2}
+  - {fileID: 11400000, guid: 10d270a91f06db444b2e8ae8f179e173, type: 2}
