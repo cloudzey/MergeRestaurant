@@ -408,8 +408,57 @@ MonoBehaviour:
   cellPrefab: {fileID: 2965279392490621262, guid: 43e7e014e578fbf4c8fdf86e109ee1fc, type: 3}
   cellLayer: {fileID: 80936579}
   itemLayer: {fileID: 3057892}
+  itemPrefab: {fileID: 2482606671793795661, guid: 51a82bf2104862b459ad66635244407a, type: 3}
   cellSize: 140
   spacing: 6
+--- !u!1 &817650838
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 817650840}
+  - component: {fileID: 817650839}
+  m_Layer: 0
+  m_Name: DebugSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &817650839
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 817650838}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04b4c97f006c6a04fafb7097a7d40dee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DebugSpawner
+  board: {fileID: 749489634}
+  chain: {fileID: 11400000, guid: 33f5ec30bd1228e45bf7bb08bbf89dbb, type: 2}
+  count: 8
+  maxLevel: 3
+--- !u!4 &817650840
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 817650838}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1301490884
 GameObject:
   m_ObjectHideFlags: 0
@@ -704,3 +753,4 @@ SceneRoots:
   - {fileID: 1944305081}
   - {fileID: 301148129}
   - {fileID: 156450574}
+  - {fileID: 817650840}

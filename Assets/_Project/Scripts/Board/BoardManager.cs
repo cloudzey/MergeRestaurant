@@ -10,6 +10,7 @@ public class BoardManager : MonoBehaviour
     [SerializeField] private Cell cellPrefab;
     [SerializeField] private RectTransform cellLayer;
     [SerializeField] private RectTransform itemLayer;
+    [SerializeField] private BoardItem itemPrefab;
 
     [Header("Layout")]
     [SerializeField] private float cellSize = 140f;
@@ -18,7 +19,7 @@ public class BoardManager : MonoBehaviour
     private Cell[,] cells;
     private Vector2 origin;  
     private float step;       
-
+    private Cell hoverCell;
     public RectTransform ItemLayer => itemLayer;
     public float CellSize => cellSize;
 
@@ -97,5 +98,45 @@ public class BoardManager : MonoBehaviour
     public IEnumerable<Cell> AllCells()
     {
         foreach (Cell cell in cells) yield return cell;
+    }
+
+    public BoardItem SpawnItem(ItemData data, Cell cell)
+    {
+        if (data == null || cell == null || !cell.IsEmpty)
+        {
+            Debug.LogWarning($"SpawnItem başarısız: {data?.id} → {cell?.Coord}");
+            return null;
+        }
+
+        BoardItem item = Instantiate(itemPrefab, itemLayer);
+        item.Setup(data, cell, this);
+        return item;
+    }
+
+    public void HandleDrop(BoardItem item, Cell target)
+    {
+        if (target == null || target == item.Cell)
+        {
+            item.ReturnToCell();
+            return;
+        }
+
+        if (target.IsEmpty)
+        {
+            item.PlaceInCell(target, animate: true);
+            return;
+        }
+
+        item.ReturnToCell();
+    }
+
+    public void SetHoverCell(Cell cell, BoardItem dragged)
+    {
+        if (cell == dragged.Cell) cell = null;
+        if (cell == hoverCell) return;
+
+        if (hoverCell != null) hoverCell.SetHighlight(false);
+        hoverCell = cell;
+        if (hoverCell != null) hoverCell.SetHighlight(true);
     }
 }
