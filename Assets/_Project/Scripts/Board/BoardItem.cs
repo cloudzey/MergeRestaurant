@@ -5,7 +5,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 [RequireComponent(typeof(CanvasGroup))]
-public class BoardItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+public class BoardItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
 {
     [SerializeField] private Image icon;
     [SerializeField] private TMP_Text levelText; 
@@ -36,7 +36,8 @@ public class BoardItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
 
         icon.sprite = data.icon;
         icon.color = data.chain != null ? data.chain.debugColor : Color.white;
-        if (levelText != null) levelText.text = data.level.ToString();
+        if (levelText != null)
+            levelText.text = data is GeneratorData ? $"G{data.level}" : data.level.ToString();
             if (crown != null) crown.SetActive(data.IsMaxLevel);
 
         name = $"Item_{data.id}";
@@ -61,11 +62,43 @@ public class BoardItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
     }
 
     public void ReturnToCell() => PlaceInCell(Cell, animate: true);
-    
+
     public void PlayMergePop()
     {
         Rect.localScale = Vector3.one * 0.6f;
         Rect.DOScale(1f, 0.25f).SetEase(Ease.OutBack);
+    }
+
+    public void PlayFlyFrom(Vector2 fromLocalPos)
+    {
+        Vector2 to = Rect.anchoredPosition;
+
+        Rect.DOKill();
+        Rect.anchoredPosition = fromLocalPos;
+        Rect.localScale = Vector3.one * 0.5f;
+
+        Rect.DOAnchorPos(to, 0.25f).SetEase(Ease.OutQuad);
+        Rect.DOScale(1f, 0.25f).SetEase(Ease.OutBack);
+    }
+
+    public void PlayTapPunch()
+    {
+        Rect.DOComplete();
+        Rect.DOPunchScale(Vector3.one * 0.12f, 0.2f, 6);
+    }
+
+    public void PlayShake()
+    {
+        Rect.DOComplete();
+        Rect.DOShakeAnchorPos(0.3f, 12f, 20);
+    }
+
+    public void OnPointerClick(PointerEventData e)
+    {
+        if (e.dragging || IsDragging) return;
+
+        if (Data is GeneratorData generator)
+            board.TapGenerator(this, generator);
     }
 
     public void OnBeginDrag(PointerEventData e)

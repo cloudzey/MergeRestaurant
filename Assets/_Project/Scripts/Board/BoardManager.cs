@@ -177,4 +177,25 @@ public class BoardManager : MonoBehaviour
 
         Destroy(item.gameObject);
     }
+
+    public void TapGenerator(BoardItem generatorItem, GeneratorData generator)
+    {
+        Cell target = FindNearestEmptyCell(generatorItem.Cell.Coord);
+        if (target == null)
+        {
+            generatorItem.PlayShake();
+            return;
+        }
+
+        ItemData drop = generator.RollDrop();
+        if (drop == null)
+        {
+            Debug.LogWarning($"{generator.name}: drops listesi boş ya da tüm ağırlıklar 0.");
+            return;
+        }
+
+        generatorItem.PlayTapPunch();
+        BoardItem spawned = SpawnItem(drop, target);
+        spawned.PlayFlyFrom(generatorItem.Rect.anchoredPosition);
+    }
 }

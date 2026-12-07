@@ -441,8 +441,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DebugSpawner
   board: {fileID: 749489634}
+  starterGenerator: {fileID: 11400000, guid: f09604f1e8f9c2a4e94b75a729c8d9f8, type: 2}
+  generatorCell: {x: 3, y: 4}
   chain: {fileID: 11400000, guid: 33f5ec30bd1228e45bf7bb08bbf89dbb, type: 2}
-  count: 20
+  count: 0
   minLevel: 1
   maxLevel: 2
 --- !u!4 &817650840

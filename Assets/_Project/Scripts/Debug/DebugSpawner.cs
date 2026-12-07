@@ -3,13 +3,24 @@ using UnityEngine;
 public class DebugSpawner : MonoBehaviour
 {
     [SerializeField] private BoardManager board;
+
+    [Header("Generator")]
+    [SerializeField] private ItemData starterGenerator;
+    [SerializeField] private Vector2Int generatorCell = new Vector2Int(3, 4);
+
+    [Header("Random items")]
     [SerializeField] private ChainData chain;
-    [SerializeField, Range(1, 63)] private int count = 20;
+    [SerializeField, Range(0, 63)] private int count = 6;
     [SerializeField, Range(1, 14)] private int minLevel = 1;
     [SerializeField, Range(1, 14)] private int maxLevel = 2;
 
     private void Start()
     {
+        if (starterGenerator != null)
+            board.SpawnItem(starterGenerator, board.GetCell(generatorCell));
+
+        if (chain == null || count == 0) return;
+
         var empties = board.GetEmptyCells();
         int max = Mathf.Min(maxLevel, chain.Count);
         int min = Mathf.Clamp(minLevel, 1, max);
