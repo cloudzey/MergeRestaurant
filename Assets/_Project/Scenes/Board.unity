@@ -442,8 +442,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DebugSpawner
   board: {fileID: 749489634}
   chain: {fileID: 11400000, guid: 33f5ec30bd1228e45bf7bb08bbf89dbb, type: 2}
-  count: 8
-  maxLevel: 3
+  count: 20
+  minLevel: 1
+  maxLevel: 2
 --- !u!4 &817650840
 Transform:
   m_ObjectHideFlags: 0

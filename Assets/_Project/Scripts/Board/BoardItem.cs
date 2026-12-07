@@ -9,6 +9,7 @@ public class BoardItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
 {
     [SerializeField] private Image icon;
     [SerializeField] private TMP_Text levelText; 
+    [SerializeField] private GameObject crown;
 
     [Header("Feel")]
     [SerializeField] private float dragScale = 1.1f;
@@ -36,6 +37,7 @@ public class BoardItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
         icon.sprite = data.icon;
         icon.color = data.chain != null ? data.chain.debugColor : Color.white;
         if (levelText != null) levelText.text = data.level.ToString();
+            if (crown != null) crown.SetActive(data.IsMaxLevel);
 
         name = $"Item_{data.id}";
         PlaceInCell(cell, animate: false);
@@ -59,6 +61,12 @@ public class BoardItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
     }
 
     public void ReturnToCell() => PlaceInCell(Cell, animate: true);
+    
+    public void PlayMergePop()
+    {
+        Rect.localScale = Vector3.one * 0.6f;
+        Rect.DOScale(1f, 0.25f).SetEase(Ease.OutBack);
+    }
 
     public void OnBeginDrag(PointerEventData e)
     {

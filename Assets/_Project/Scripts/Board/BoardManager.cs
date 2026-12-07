@@ -112,7 +112,7 @@ public class BoardManager : MonoBehaviour
         item.Setup(data, cell, this);
         return item;
     }
-
+    
     public void HandleDrop(BoardItem item, Cell target)
     {
         if (target == null || target == item.Cell)
@@ -127,7 +127,15 @@ public class BoardManager : MonoBehaviour
             return;
         }
 
-        item.ReturnToCell();
+        BoardItem other = target.Item;
+
+        if (MergeService.CanMerge(item.Data, other.Data))
+        {
+            Merge(item, other);
+            return;
+        }
+
+        Swap(item, other);
     }
 
     public void SetHoverCell(Cell cell, BoardItem dragged)
@@ -138,5 +146,35 @@ public class BoardManager : MonoBehaviour
         if (hoverCell != null) hoverCell.SetHighlight(false);
         hoverCell = cell;
         if (hoverCell != null) hoverCell.SetHighlight(true);
+    }
+
+        private void Merge(BoardItem dragged, BoardItem target)
+    {
+        Cell cell = target.Cell;
+        ItemData result = MergeService.GetResult(dragged.Data, target.Data);
+
+        RemoveItem(dragged);
+        RemoveItem(target);
+
+        BoardItem merged = SpawnItem(result, cell);
+        merged.PlayMergePop();
+    }
+
+    private void Swap(BoardItem dragged, BoardItem other)
+    {
+        Cell draggedCell = dragged.Cell;
+        Cell otherCell = other.Cell;
+
+        dragged.PlaceInCell(otherCell, animate: true);
+        other.PlaceInCell(draggedCell, animate: true);
+    }
+
+    public void RemoveItem(BoardItem item)
+    {
+        if (item == null) return;
+        if (item.Cell != null && item.Cell.Item == item)
+            item.Cell.Item = null;
+
+        Destroy(item.gameObject);
     }
 }
